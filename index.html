@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="Choose Kubernetes deployment options, reach 100 points, and copy a shareable deployment vector.">
+    <title>Kubernetes deployment calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="menu-data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Kubernetes à la carte home">
+        <span class="brand-mark" aria-hidden="true">K8</span>
+        <span>KUBERNETES<br>À LA CARTE</span>
+      </a>
+      <span class="header-tag">OVER 100 POINTS</span>
+    </header>
+
+    <main id="top">
+      <section class="menu-section" id="menu" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">À LA CARTE · KUBERNETES DEPLOYMENT</p>
+            <h1 id="menu-title">Tailor your project</h1>
+          </div>
+          <p class="section-aside">Choose a cluster and delivery method,<br>then add extras to score at least 100 points.</p>
+        </div>
+
+        <div class="menu-layout">
+          <div class="menu-options">
+            <fieldset class="option-group">
+              <legend><span class="step-number">01</span> Choose your cluster deployment method<span class="choose-one">REQUIRED · CHOOSE ONE</span></legend>
+              <div class="option-grid cluster-grid" id="cluster-options"></div>
+            </fieldset>
+
+            <fieldset class="option-group">
+              <legend><span class="step-number">02</span> Choose your application delivery method <span class="choose-one">REQUIRED · CHOOSE ONE</span></legend>
+              <div class="option-grid delivery-grid" id="delivery-options"></div>
+            </fieldset>
+
+            <fieldset class="option-group">
+              <legend><span class="step-number">03</span> Add operational extras <span class="choose-one">OPTIONAL</span></legend>
+              <p class="group-hint">Your deployment must include the required components below. Choose optional add-ons to customize it.</p>
+              <p class="addon-heading">Required components</p>
+              <div class="option-grid addon-grid required-addon-grid" id="required-options"></div>
+              <p class="addon-heading optional-addon-heading">Optional add-ons · choose any</p>
+              <p class="group-hint">Show evidence that each selected add-on works.</p>
+              <div class="option-grid addon-grid" id="addon-options"></div>
+            </fieldset>
+          </div>
+
+          <aside class="score-card" aria-labelledby="menu-summary-title">
+            <div class="score-heading">
+              <div>
+                <p class="eyebrow">À LA CARTE</p>
+                <h2 id="menu-summary-title">Your menu</h2>
+              </div>
+              <span class="score-spark" aria-hidden="true">✳</span>
+            </div>
+            <p class="score-total"><output id="total" aria-live="polite">0</output><span> / 100+</span></p>
+            <progress id="points-progress" max="100" value="0" aria-label="Progress toward at least 100 points"></progress>
+            <ul class="goal-checklist" aria-label="Menu requirements">
+              <li><label><input id="goal-cluster" type="checkbox" disabled><span>Choose a cluster deployment method</span></label></li>
+              <li><label><input id="goal-delivery" type="checkbox" disabled><span>Choose an application delivery method</span></label></li>
+              <li><label><input id="goal-points" type="checkbox" disabled><span>Select options to reach at least 100 points</span></label></li>
+            </ul>
+            <p class="score-status" id="score-status" role="status">Choose a cluster and a delivery method to get started.</p>
+            <div class="selected-heading"><span>SELECTED ITEMS</span><span id="item-count">0</span></div>
+            <ul class="selected-list" id="selected-list">
+              <li class="empty-selection">Your choices will appear here.</li>
+            </ul>
+            <button class="reset-button" id="reset-button" type="button">Clear all choices <span aria-hidden="true">↺</span></button>
+            <div class="vector-section">
+              <div class="vector-heading">
+                <span>DEPLOYMENT VECTOR</span>
+                <span class="vector-version">v1.0</span>
+              </div>
+              <label class="visually-hidden" for="deployment-vector">Deployment vector — paste to load or select to copy</label>
+              <textarea id="deployment-vector" rows="4" aria-label="Deployment vector — paste to load or select to copy" placeholder="Choose a cluster and delivery method, then score at least 100 to generate a vector. You can also paste a vector here to load it."></textarea>
+              <div class="vector-actions">
+                <button class="copy-button" id="copy-vector" type="button" disabled>Copy vector <span aria-hidden="true">▣</span></button>
+                <button class="load-vector-button" id="load-vector" type="button" disabled>Load vector <span aria-hidden="true">↗</span></button>
+              </div>
+              <p class="vector-note">CVSS-inspired format for this exercise; not a CVSS vector or score.</p>
+              <p id="vector-input-status" class="vector-input-status" role="status" aria-live="polite"></p>
+              <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
